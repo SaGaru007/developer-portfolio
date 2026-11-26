@@ -171,6 +171,7 @@ export function ProjectsSection() {
         category: existing?.category,
         isAcademic: existing?.isAcademic,
         imageUrl: existing?.imageUrl,
+        imageAlt: existing?.imageAlt,
       };
     },
   );
