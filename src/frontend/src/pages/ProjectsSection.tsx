@@ -14,13 +14,25 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <article
       ref={ref}
-      className="scroll-hidden group relative bg-card border border-border rounded-lg p-7 sm:p-8 flex flex-col gap-5 hover:border-primary/50 transition-colors duration-200"
+      className="scroll-hidden group relative bg-card border border-border rounded-lg overflow-hidden p-7 sm:p-8 flex flex-col gap-5 hover:border-primary/50 transition-colors duration-200"
       style={{ transitionDelay: `${index * 80}ms` }}
       data-ocid={`projects.item.${index + 1}`}
     >
       {/* Featured accent line */}
       {project.featured && (
-        <div className="absolute top-0 left-0 right-0 h-px bg-primary/70 rounded-t-lg" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-primary/70 rounded-t-lg z-10" />
+      )}
+
+      {/* Snapshot of the running project, bled to the card edges */}
+      {project.imageUrl && (
+        <div className="-mx-7 -mt-7 sm:-mx-8 sm:-mt-8 overflow-hidden border-b border-border/60 bg-muted">
+          <img
+            src={project.imageUrl}
+            alt={`Screenshot of ${project.title}`}
+            loading="lazy"
+            className="w-full aspect-video object-cover object-top"
+          />
+        </div>
       )}
 
       {/* Header row */}
@@ -153,6 +165,7 @@ export function ProjectsSection() {
         year: existing?.year ?? new Date().getFullYear(),
         category: existing?.category,
         isAcademic: existing?.isAcademic,
+        imageUrl: existing?.imageUrl,
       };
     },
   );

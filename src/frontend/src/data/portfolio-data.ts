@@ -64,6 +64,7 @@ export const projects: Project[] = [
     featured: true,
     githubUrl: "https://github.com/SaGaru007/royal-travels",
     liveUrl: "https://royal-travels-plum.vercel.app",
+    imageUrl: "/projects/royal-travels.jpg",
     year: 2026,
     category: "Full Stack / Backend",
     isAcademic: false,
