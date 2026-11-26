@@ -44,6 +44,31 @@ export const coreTechnologies = [
 
 export const projects: Project[] = [
   {
+    id: "royal-travels",
+    title: "Royal Travels — Booking & Fleet Operations Platform",
+    description:
+      "A full-stack booking and fleet-operations platform for a cab agency, replacing phone-and-WhatsApp dispatch. Guests book in under a minute and track their trip with a booking reference and phone number, with no account required. Admins work a paginated booking pipeline, manage the driver roster and fleet, assign a driver, and hand off a complete trip brief over WhatsApp. Drivers open a passwordless trip sheet to call the guest and mark the trip started or completed.",
+    longDescription:
+      "Turned a phone-call dispatch process into a structured platform. The Spring Boot API handles service-aware booking validation, duplicate protection, JWT role-based admin operations, manual-payment status tracking and per-IP rate limiting, backed by PostgreSQL on Supabase with trigram indexes and CHECK constraints. The Next.js frontend is statically pre-rendered and calls the API at runtime. The driver portal is deliberately passwordless: the booking reference plus the assigned driver's phone authorises the trip sheet, so a forwarded link reveals nothing. GitHub Actions runs the backend package and the frontend production build on every push.",
+    tags: [
+      "Java 21",
+      "Spring Boot",
+      "Spring Security",
+      "JWT",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Docker",
+    ],
+    featured: true,
+    githubUrl: "https://github.com/SaGaru007/royal-travels",
+    liveUrl: "https://royal-travels-plum.vercel.app",
+    year: 2026,
+    category: "Full Stack / Backend",
+    isAcademic: false,
+  },
+  {
     id: "fintech-payment-integration",
     title: "Fintech Payment Integration System",
     description:

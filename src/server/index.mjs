@@ -138,6 +138,30 @@ if (db.prepare("SELECT COUNT(*) AS count FROM certificates").get().count === 0) 
     plantProject,
   );
 
+  const royalTravels = "Royal Travels — Booking & Fleet Operations Platform";
+  db.prepare(
+    `INSERT INTO projects (title, description, tech_stack, github_link, demo_link)
+     SELECT ?, ?, ?, ?, ?
+     WHERE NOT EXISTS (SELECT 1 FROM projects WHERE title = ?)`,
+  ).run(
+    royalTravels,
+    "A full-stack booking and fleet-operations platform for a cab agency, replacing phone-and-WhatsApp dispatch. Guests book in under a minute and track their trip with a booking reference and phone number, with no account required. Admins work a paginated booking pipeline, manage the driver roster and fleet, assign a driver, and hand off a complete trip brief over WhatsApp. Drivers open a passwordless trip sheet to call the guest and mark the trip started or completed.",
+    JSON.stringify([
+      "Java 21",
+      "Spring Boot",
+      "Spring Security",
+      "JWT",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Docker",
+    ]),
+    "https://github.com/SaGaru007/royal-travels",
+    "https://royal-travels-plum.vercel.app",
+    royalTravels,
+  );
+
   const certificateFiles = [
     [
       "/files/certificates/spring-boot-microservices-gcp.pdf",

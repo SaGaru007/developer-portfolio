@@ -164,6 +164,13 @@ export function ProjectsSection() {
   projectEntries.push(
     ...projects.filter((p) => !knownTitles.has(p.title.toLowerCase())),
   );
+
+  // Newest work first, so a recruiter reads the current project before older
+  // coursework. Ranges such as "2023 - 2025" rank by their start year.
+  const startYear = (project: Project) =>
+    Number(String(project.year).match(/\d{4}/)?.[0] ?? 0);
+  projectEntries.sort((a, b) => startYear(b) - startYear(a));
+
   const featured = projectEntries.filter((p) => p.featured);
   const displayed = showAll ? projectEntries : featured;
 
