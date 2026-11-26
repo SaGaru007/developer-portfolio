@@ -114,6 +114,8 @@ export const projects: Project[] = [
     ],
     featured: true,
     githubUrl: "",
+    imageUrl: "/projects/medicinal-plant.jpg",
+    imageAlt: "Botanical illustration of medicinal plant leaves",
     year: "2023 - 2025",
     category: "Machine Learning",
     isAcademic: true,

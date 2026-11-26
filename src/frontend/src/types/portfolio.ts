@@ -10,6 +10,8 @@ export interface Project {
   /** A single year, or a range such as "2023 - 2025" for longer academic work. */
   year: number | string;
   imageUrl?: string;
+  /** Describes the image when it is not a screenshot of the running project. */
+  imageAlt?: string;
   category?: string;
   isAcademic?: boolean;
 }

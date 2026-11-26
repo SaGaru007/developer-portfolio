@@ -28,7 +28,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="-mx-7 -mt-7 sm:-mx-8 sm:-mt-8 overflow-hidden border-b border-border/60 bg-muted">
           <img
             src={project.imageUrl}
-            alt={`Screenshot of ${project.title}`}
+            alt={project.imageAlt ?? `Screenshot of ${project.title}`}
             loading="lazy"
             className="w-full aspect-video object-cover object-top"
           />
