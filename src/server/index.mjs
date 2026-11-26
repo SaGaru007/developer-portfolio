@@ -76,13 +76,6 @@ if (db.prepare("SELECT COUNT(*) AS count FROM projects").get().count === 0) {
       "",
       "https://stripe-provider-service-19ir.onrender.com",
     );
-    insert.run(
-      "Food E-Commerce Platform",
-      "A complete online food ordering and delivery platform with product catalogs, cart management, checkout flows, and order tracking for a seamless customer experience.",
-      JSON.stringify(["React", "Java", "Spring Boot", "MySQL", "E-Commerce"]),
-      "",
-      "",
-    );
   });
   seed();
 }

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { projects } from "@/data/portfolio-data";
+import { hiddenProjectTitles, projects } from "@/data/portfolio-data";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import type { Project } from "@/types/portfolio";
 import { useQuery } from "@tanstack/react-query";
@@ -150,7 +150,12 @@ export function ProjectsSection() {
     },
   });
 
-  const projectEntries: Project[] = (backendProjects ?? []).map(
+  // A row for a retired project can still exist in an older database, so it is
+  // filtered by title before anything is rendered.
+  const hidden = new Set(hiddenProjectTitles.map((t) => t.toLowerCase()));
+  const projectEntries: Project[] = (backendProjects ?? [])
+    .filter((project) => !hidden.has(project.title.toLowerCase()))
+    .map(
     (project, index) => {
       const existing = projects.find((item) => item.title === project.title);
       return {

@@ -87,30 +87,9 @@ export const projects: Project[] = [
     featured: true,
     githubUrl: "",
     liveUrl: "https://stripe-provider-service-19ir.onrender.com",
+    imageUrl: "/projects/stripe-payment.jpg",
     year: 2025,
     category: "Backend / Full Stack",
-    isAcademic: false,
-  },
-  {
-    id: "food-ecommerce-platform",
-    title: "Food E-Commerce Platform",
-    description:
-      "A complete online food ordering and delivery platform with product catalogs, cart management, checkout flows, and order tracking for a seamless customer experience.",
-    longDescription:
-      "Developed a food e-commerce application featuring restaurant listings, menu browsing, cart functionality, order placement, and delivery status updates. Built the application using a modern full-stack stack with secure APIs and responsive storefront pages.",
-    tags: [
-      "React",
-      "Java",
-      "Spring Boot",
-      "MySQL",
-      "REST APIs",
-      "E-Commerce",
-      "Swagger UI",
-    ],
-    featured: true,
-    githubUrl: "",
-    year: 2025,
-    category: "Full Stack / E-Commerce",
     isAcademic: false,
   },
   {
@@ -140,6 +119,13 @@ export const projects: Project[] = [
     isAcademic: true,
   },
 ];
+
+/**
+ * Projects retired from the portfolio that an older database row still holds,
+ * so the API keeps returning them. The projects section filters these out; the
+ * rows can be deleted from the admin panel at any time.
+ */
+export const hiddenProjectTitles = ["Food E-Commerce Platform"];
 
 export const skillCategories: SkillCategory[] = [
   {
